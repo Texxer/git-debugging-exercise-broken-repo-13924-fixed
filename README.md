@@ -1,4 +1,4 @@
-# Fix the Broken Repository — Writeup
+# Fix the Broken Repository - Writeup
 
 This repository was provided as a Git debugging exercise. The goal was to inspect history, clean up a messy commit, fix mistakes safely, resolve a branch conflict, remove a leaked secret from the working tree, sync branches, and (bonus) recover a lost commit.
 
@@ -8,12 +8,14 @@ This repository was provided as a Git debugging exercise. The goal was to inspec
 - `todo.txt` — task list
 - `config.txt` — simple config file
 - `secrets.txt` — configuration example (API key removed from current state)
+- `auth-notes.txt` — authentication notes from feature branch
+- `changelog.txt` — simple changelog
 - `TASK1_FINDINGS.md` — Task 1 findings (problematic commits)
 
 ## Commands used (high-level)
 
 - Inspect history and changes: `git log --oneline --all --graph`, `git show <sha>`, `git log -p -- <file>`
-- Split a commit: `git rebase -i` (edit → reset → recommit)
+- Split a commit: `git rebase -i` (edit -> reset -> recommit)
 - Fix incorrect content safely: edit + `git commit` (new commit instead of `reset`)
 - Resolve conflicts / integrate branch: `git merge --no-ff` (or rebase when syncing)
 - Remove leaked secret from current working tree: edit + `git commit`
@@ -76,7 +78,12 @@ After that, I merged the cleaned feature work into `main` with a merge commit so
 
 I used `git reflog show feature/login` to locate a commit that had been dropped by a reset (`104d95f`). I recovered it onto a new branch:
 
-- `recovered/lost-commit` → `104d95f` (`feat: Add helper documentation`, adds `helpers.txt`)
+- `recovered/lost-commit` -> `104d95f` (`feat: Add helper documentation`, adds `helpers.txt`)
+
+## Challenges encountered
+
+- `feature/login` integration required a real conflict resolution in `notes.txt` (both sides had valid bullets).
+- After rewriting `main` to split `quick fix`, the original `quick fix` commit could be reintroduced if the old feature branch was merged; I rebuilt the merge using a cleaned branch to keep `main` history readable.
 
 ## How to avoid these issues on a team
 

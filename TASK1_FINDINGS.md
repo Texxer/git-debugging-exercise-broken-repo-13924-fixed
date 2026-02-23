@@ -1,6 +1,6 @@
 # Task 1 Findings (History Inspection)
 
-This repo intentionally contains a few “bad practice” commits. Here’s what I found when inspecting history with commands like:
+This repo intentionally contains a few "bad practice" commits. Here's what I found when inspecting history with commands like:
 
 - `git log --oneline --all --graph`
 - `git show <sha>`
