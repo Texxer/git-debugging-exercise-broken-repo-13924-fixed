@@ -26,7 +26,7 @@ Per the exercise requirements, this was fixed via a new follow-up commit (no pub
 ## 3) Sensitive information committed (API key)
 
 - Problematic commit (as provided in the original exercise history): `0b81f2b` (message: `feat: Add configuration file`)
-- Why it’s a problem: it introduced `secrets.txt` containing a hardcoded API key (`API_KEY=sk_live_...`).
+- Why it’s a problem: it introduced `secrets.txt` containing a hardcoded API key.
 
 Note: when publishing to a public GitHub repository, GitHub push protection blocks pushes that contain secrets in history. So before pushing, I rewrote the secret-introducing commit so `secrets.txt` is created with `API_KEY=` (blank) instead. In the published history, that rewritten commit is `57b3894`.
 
