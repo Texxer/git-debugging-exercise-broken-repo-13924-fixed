@@ -21,14 +21,14 @@ This makes review, rollback, and root-cause analysis harder.
 - Problematic commit: `1fe0551` (message: `refactor: Update todo list with progress`)
 - Why it’s a problem: it introduced a stray/incorrect line into `todo.txt`.
 
-Per the exercise requirements, this was fixed via a new follow-up commit (no public-history rewrite): `a3fa715`.
+Per the exercise requirements, this was fixed via a new follow-up commit (no public-history rewrite): `c2a3123`.
 
 ## 3) Sensitive information committed (API key)
 
-- Problematic commit: `0b81f2b` (message: `feat: Add configuration file`)
+- Problematic commit (as provided in the original exercise history): `0b81f2b` (message: `feat: Add configuration file`)
 - Why it’s a problem: it introduced `secrets.txt` containing a hardcoded API key (`API_KEY=sk_live_...`).
 
-Per the exercise requirements, the secret was removed from the current working tree via a follow-up commit (no history rewrite required for this exercise): `1af8983`.
+Note: when publishing to a public GitHub repository, GitHub push protection blocks pushes that contain secrets in history. So before pushing, I rewrote the secret-introducing commit so `secrets.txt` is created with `API_KEY=` (blank) instead. In the published history, that rewritten commit is `57b3894`.
 
 ## Notes
 

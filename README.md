@@ -60,6 +60,8 @@ Resolution approach: keep both sets of valid bullet points (performance/db + aut
 
 `secrets.txt` initially contained a hardcoded API key (`sk_live_...`). For the exercise, I removed the secret from the current working tree and committed the change.
 
+When publishing the result to a public GitHub repository, GitHub push protection blocked the push because the secret existed in *history*. Since this was a brand-new repository (no collaborators depending on the hashes yet), I rewrote the history to remove the secret from the original commit as well.
+
 If this happened in production, I would also:
 
 - Revoke/rotate the compromised key immediately
