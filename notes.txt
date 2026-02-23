@@ -11,6 +11,7 @@ This file contains important project notes.
 
 - Updated project status
 - Current status: In progress
-
 - Performance optimization discussed
 - Database schema finalized
+- Authentication module discussion
+- Decided to use OAuth 2.0
