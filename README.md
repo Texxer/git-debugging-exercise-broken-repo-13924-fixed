@@ -20,7 +20,7 @@ This repository was provided as a Git debugging exercise. The goal was to inspec
 - Resolve conflicts / integrate branch: `git merge --no-ff` (or rebase when syncing)
 - Remove leaked secret from current working tree: edit + `git commit`
 - Sync branch: `git rebase <base>`
-- Recover lost work: `git reflog`, then `git branch <name> <sha>`
+- Recover lost work: `git reflog`, then `git cherry-pick <sha>` (or recover to a temporary branch first)
 
 ## What I changed (task-by-task)
 
@@ -78,9 +78,9 @@ After that, I merged the cleaned feature work into `main` with a merge commit so
 
 ### Task 7 (bonus) — Recover a lost commit via reflog
 
-I used `git reflog show feature/login` to locate a commit that had been dropped by a reset (`104d95f`). I recovered it onto a new branch:
+I used `git reflog show feature/login` to locate a commit that had been dropped by a reset (`104d95f`). I then recovered the work by cherry-picking it back onto `feature/login` (and therefore into `main` when synced).
 
-- `recovered/lost-commit` -> `104d95f` (`feat: Add helper documentation`, adds `helpers.txt`)
+Result: `helpers.txt` is restored in the branch history via a new commit (`feat: Add helper documentation`).
 
 ## Challenges encountered
 
